@@ -9,7 +9,7 @@ function App() {
 
   return (
     
-     <div>git 
+     <div>
       <h1>Way Maker</h1>
      </div>
     
