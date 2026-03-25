@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Cognitive Atelier - My Day</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "primary-container": "#8999ff",
+              "error-container": "#f74b6d",
+              "primary-fixed": "#8999ff",
+              "secondary-dim": "#4940a9",
+              "tertiary-fixed-dim": "#ea82ce",
+              "on-tertiary-container": "#600653",
+              "surface-container": "#e6e8ea",
+              "primary": "#2444eb",
+              "on-error": "#ffefef",
+              "surface-dim": "#d1d5d7",
+              "surface-bright": "#f5f6f7",
+              "inverse-on-surface": "#9b9d9e",
+              "surface-container-high": "#e0e3e4",
+              "surface": "#f5f6f7",
+              "error": "#b41340",
+              "outline": "#757778",
+              "on-primary-fixed": "#000000",
+              "on-surface-variant": "#595c5d",
+              "secondary-container": "#d1ccff",
+              "outline-variant": "#abadae",
+              "tertiary-container": "#f98fdc",
+              "on-primary": "#f3f1ff",
+              "secondary-fixed-dim": "#c2bdff",
+              "inverse-primary": "#7387ff",
+              "on-background": "#2c2f30",
+              "on-primary-container": "#001470",
+              "primary-fixed-dim": "#778aff",
+              "on-secondary-fixed-variant": "#4a41aa",
+              "surface-container-highest": "#dadddf",
+              "on-tertiary-fixed-variant": "#6c135c",
+              "primary-dim": "#0934e0",
+              "on-secondary-container": "#4037a0",
+              "surface-container-lowest": "#ffffff",
+              "surface-tint": "#2444eb",
+              "on-primary-fixed-variant": "#001a88",
+              "background": "#f5f6f7",
+              "surface-container-low": "#eff1f2",
+              "on-tertiary": "#ffeef6",
+              "on-tertiary-fixed": "#390030",
+              "secondary": "#554db5",
+              "secondary-fixed": "#d1ccff",
+              "on-secondary-fixed": "#2d1f8c",
+              "tertiary-dim": "#842b72",
+              "on-secondary": "#f5f1ff",
+              "surface-variant": "#dadddf",
+              "tertiary": "#93387f",
+              "on-surface": "#2c2f30",
+              "on-error-container": "#510017",
+              "inverse-surface": "#0c0f10",
+              "error-dim": "#a70138",
+              "tertiary-fixed": "#f98fdc"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Inter"],
+              "label": ["Inter"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .ai-glow {
+            box-shadow: 0 0 20px 2px rgba(234, 130, 206, 0.15);
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface antialiased">
+<!-- TopNavBar -->
+<header class="sticky top-0 w-full z-40 bg-[#f5f6f7]/80 dark:bg-slate-950/80 backdrop-blur-xl shadow-[0px_20px_40px_rgba(44,47,48,0.04)] h-20 flex justify-between items-center px-8 md:px-16">
+<div class="flex items-center gap-8">
+<span class="text-xl font-extrabold font-headline text-[#2c2f30] dark:text-slate-100 tracking-tight">Cognitive Atelier</span>
+<nav class="hidden md:flex gap-6">
+<a class="font-manrope text-sm tracking-tight text-[#595c5d] dark:text-slate-400 font-medium hover:text-[#3D5AFE] transition-colors duration-200" href="#">Focus Mode</a>
+<a class="font-manrope text-sm tracking-tight text-[#595c5d] dark:text-slate-400 font-medium hover:text-[#3D5AFE] transition-colors duration-200" href="#">Insights</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative hidden sm:block group">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-lg">search</span>
+<input class="bg-surface-container-low border-none rounded-full py-2 pl-10 pr-4 w-64 text-sm focus:ring-2 focus:ring-primary/20 transition-all" placeholder="Search tasks..." type="text"/>
+</div>
+<button class="material-symbols-outlined text-on-surface-variant p-2 hover:bg-surface-container-high rounded-full transition-colors scale-95 active:scale-90">notifications</button>
+<div class="h-10 w-10 rounded-full overflow-hidden border-2 border-surface-container-highest">
+<img alt="User avatar" class="w-full h-full object-cover" data-alt="close-up portrait of a professional man in soft natural lighting, minimalist aesthetic" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA7p9kooWRCxegeg13LWzEBhN-U6KvsnDoRGmDklnU2zGCuN4I4KD1WdcSYr9Qd4wahlRFbYnTuFtDUet3XZaMUnXx9jf39gLaoWts6OYjbh53GVSQK4O2e0qPKtKcnI5iNC3qRF1YUkcrvP1lVpExJRBRFrmTms3CMWZoxM-DnAnNsvQOBzwz25pGIQIfwpYZDPH8HL3C_ldl6aInYXv83RW3FKiEGpifb4LFL3Bsgoodk_21CPaxP2Btj-IT5J1bMwT_Gdr8hRU0"/>
+</div>
+</div>
+</header>
+<div class="flex min-h-[calc(100vh-5rem)]">
+<!-- SideNavBar -->
+<aside class="hidden md:flex fixed left-0 top-0 h-full p-6 flex-col gap-8 bg-[#eff1f2] dark:bg-slate-900 w-72 z-30 pt-24">
+<div class="flex items-center gap-3 px-2">
+<div class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-white shadow-lg">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">psychology</span>
+</div>
+<div>
+<h2 class="text-lg font-bold font-headline text-[#2c2f30] leading-none">Workspace</h2>
+<p class="text-xs text-on-surface-variant font-medium">Lucid Assistant</p>
+</div>
+</div>
+<nav class="flex flex-col gap-1 flex-grow">
+<a class="flex items-center gap-3 px-4 py-3 bg-[#ffffff] dark:bg-slate-800 text-[#2c2f30] dark:text-white rounded-xl shadow-sm font-semibold transition-all duration-300" href="#">
+<span class="material-symbols-outlined text-primary">wb_sunny</span>
+<span class="font-inter text-sm">My Day</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#595c5d] dark:text-slate-400 font-medium hover:bg-white/50 dark:hover:bg-slate-800/50 rounded-xl hover:translate-x-1 transition-all duration-300" href="#">
+<span class="material-symbols-outlined">event</span>
+<span class="font-inter text-sm">Upcoming</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#595c5d] dark:text-slate-400 font-medium hover:bg-white/50 dark:hover:bg-slate-800/50 rounded-xl hover:translate-x-1 transition-all duration-300" href="#">
+<span class="material-symbols-outlined">task_alt</span>
+<span class="font-inter text-sm">Completed</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-[#595c5d] dark:text-slate-400 font-medium hover:bg-white/50 dark:hover:bg-slate-800/50 rounded-xl hover:translate-x-1 transition-all duration-300" href="#">
+<span class="material-symbols-outlined">format_list_bulleted</span>
+<span class="font-inter text-sm">Lists</span>
+</a>
+<div class="mt-8">
+<button class="w-full flex items-center justify-center gap-2 py-3 px-4 bg-gradient-to-br from-primary to-primary-container text-white rounded-full font-bold shadow-lg hover:shadow-primary/20 scale-95 active:scale-90 transition-transform">
+<span class="material-symbols-outlined">add</span>
+<span class="text-sm">New Task</span>
+</button>
+</div>
+</nav>
+<div class="flex flex-col gap-1 border-t border-surface-container-high pt-6">
+<a class="flex items-center gap-3 px-4 py-2 text-[#595c5d] hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-lg">settings</span>
+<span class="text-sm font-medium">Settings</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 text-[#595c5d] hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined text-lg">help_outline</span>
+<span class="text-sm font-medium">Help</span>
+</a>
+</div>
+</aside>
+<!-- Main Canvas -->
+<main class="flex-grow md:ml-72 p-6 md:p-12 lg:p-20 overflow-x-hidden">
+<!-- Header Section -->
+<div class="max-w-5xl mx-auto space-y-12">
+<header class="space-y-2">
+<h1 class="text-5xl font-extrabold font-headline tracking-tight text-on-surface">My Day</h1>
+<p class="text-on-surface-variant font-medium flex items-center gap-2">
+                        Tuesday, October 24 <span class="w-1 h-1 rounded-full bg-outline-variant"></span> 4 active tasks
+                    </p>
+</header>
+<!-- Smart Suggestions Bento Grid -->
+<section class="space-y-6">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-tertiary-dim text-xl" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<h2 class="text-xl font-bold font-headline text-on-surface">Smart Suggestions</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- AI Priority Card -->
+<div class="md:col-span-2 group relative p-8 rounded-3xl bg-surface-container-lowest ai-glow overflow-hidden shadow-[0px_20px_40px_rgba(44,47,48,0.06)] border border-white/40">
+<div class="absolute -right-8 -top-8 w-48 h-48 bg-tertiary-fixed-dim/10 blur-3xl group-hover:bg-tertiary-fixed-dim/20 transition-all"></div>
+<div class="relative z-10 flex flex-col h-full justify-between gap-6">
+<div>
+<span class="inline-block px-3 py-1 rounded-full bg-tertiary-container/20 text-on-tertiary-container text-xs font-bold tracking-widest uppercase mb-4">Deep Focus Recommended</span>
+<h3 class="text-2xl font-bold font-headline leading-tight">Finalize Q4 Revenue Model</h3>
+<p class="text-on-surface-variant mt-2 max-w-md">Based on your energy levels and deadline proximity, now is the ideal time for complex analytical work.</p>
+</div>
+<div class="flex items-center gap-4">
+<button class="px-6 py-2.5 bg-on-surface text-surface rounded-full text-sm font-bold transition-transform active:scale-95">Start Focus Session</button>
+<span class="text-xs text-on-surface-variant font-medium">Estimated: 90m</span>
+</div>
+</div>
+</div>
+<!-- Energy Level Insight -->
+<div class="glass-panel p-6 rounded-3xl flex flex-col justify-between border border-white/60">
+<div class="space-y-4">
+<div class="w-12 h-12 rounded-2xl bg-secondary-container/30 flex items-center justify-center text-on-secondary-container">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">bolt</span>
+</div>
+<h3 class="font-bold text-lg leading-tight">High Energy Window</h3>
+<p class="text-sm text-on-surface-variant leading-relaxed">Your cognitive peak usually lasts another 2 hours. Tackle hard tasks now.</p>
+</div>
+<div class="mt-6">
+<div class="h-1.5 w-full bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full w-4/5 bg-primary rounded-full"></div>
+</div>
+<p class="text-[10px] mt-2 font-bold text-on-surface-variant uppercase tracking-wider">Peak performance: 80%</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Task List Section -->
+<section class="space-y-6 pb-20">
+<div class="flex justify-between items-end">
+<div class="space-y-1">
+<h2 class="text-xl font-bold font-headline text-on-surface">Execution List</h2>
+<p class="text-sm text-on-surface-variant">Focus on these to clear your day</p>
+</div>
+<div class="flex gap-2">
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-low rounded-lg transition-colors">
+<span class="material-symbols-outlined">filter_list</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-low rounded-lg transition-colors">
+<span class="material-symbols-outlined">sort</span>
+</button>
+</div>
+</div>
+<div class="space-y-4">
+<!-- Task Item 1 -->
+<div class="group flex items-center gap-6 p-5 rounded-2xl bg-surface-container-lowest hover:shadow-[0px_10px_30px_rgba(44,47,48,0.04)] border border-transparent hover:border-outline-variant/10 transition-all duration-300">
+<div class="relative flex items-center justify-center w-6 h-6">
+<input class="w-6 h-6 rounded-lg border-2 border-surface-container-highest text-primary focus:ring-primary/20 transition-all cursor-pointer appearance-none checked:bg-primary checked:border-primary" type="checkbox"/>
+<span class="material-symbols-outlined absolute text-white text-sm pointer-events-none opacity-0 group-has-[:checked]:opacity-100 transition-opacity">check</span>
+</div>
+<div class="flex-grow">
+<div class="flex items-center gap-3">
+<h4 class="font-semibold text-on-surface">Client Feedback Synthesis</h4>
+<span class="inline-flex items-center px-2 py-0.5 rounded bg-surface-container-low text-[10px] font-bold text-on-surface-variant uppercase tracking-tighter">High</span>
+</div>
+<div class="flex items-center gap-4 mt-1">
+<span class="text-xs text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">schedule</span> 45m
+                                    </span>
+<span class="text-xs text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-sm text-primary">label</span> Design
+                                    </span>
+</div>
+</div>
+<button class="opacity-0 group-hover:opacity-100 transition-opacity p-2 hover:bg-surface-container-low rounded-full">
+<span class="material-symbols-outlined text-on-surface-variant">more_horiz</span>
+</button>
+</div>
+<!-- Task Item 2 (AI Suggestion Highlight) -->
+<div class="group flex items-center gap-6 p-5 rounded-2xl bg-surface-container-lowest shadow-[0px_4px_12px_rgba(36,68,235,0.04)] border border-primary/10 transition-all duration-300">
+<div class="relative flex items-center justify-center w-6 h-6">
+<input class="w-6 h-6 rounded-lg border-2 border-surface-container-highest text-primary focus:ring-primary/20 transition-all cursor-pointer appearance-none checked:bg-primary checked:border-primary" type="checkbox"/>
+<span class="material-symbols-outlined absolute text-white text-sm pointer-events-none opacity-0 group-has-[:checked]:opacity-100 transition-opacity">check</span>
+</div>
+<div class="flex-grow">
+<div class="flex items-center gap-3">
+<h4 class="font-semibold text-on-surface">Review Marketing Assets</h4>
+<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-secondary-container/40 text-[10px] font-bold text-on-secondary-container uppercase tracking-tighter">
+<span class="material-symbols-outlined text-[12px]" style="font-variation-settings: 'FILL' 1;">auto_awesome</span> Smart Pick
+                                    </span>
+</div>
+<div class="flex items-center gap-4 mt-1">
+<span class="text-xs text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">schedule</span> 30m
+                                    </span>
+<span class="text-xs text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-sm text-primary">label</span> Marketing
+                                    </span>
+</div>
+</div>
+<button class="opacity-0 group-hover:opacity-100 transition-opacity p-2 hover:bg-surface-container-low rounded-full">
+<span class="material-symbols-outlined text-on-surface-variant">more_horiz</span>
+</button>
+</div>
+<!-- Task Item 3 -->
+<div class="group flex items-center gap-6 p-5 rounded-2xl bg-surface-container-low/50 hover:bg-surface-container-lowest transition-all duration-300">
+<div class="relative flex items-center justify-center w-6 h-6">
+<input class="w-6 h-6 rounded-lg border-2 border-surface-container-highest text-primary focus:ring-primary/20 transition-all cursor-pointer appearance-none checked:bg-primary checked:border-primary" type="checkbox"/>
+<span class="material-symbols-outlined absolute text-white text-sm pointer-events-none opacity-0 group-has-[:checked]:opacity-100 transition-opacity">check</span>
+</div>
+<div class="flex-grow">
+<div class="flex items-center gap-3">
+<h4 class="font-semibold text-on-surface-variant/80 line-through">Draft Weekly Update</h4>
+<span class="inline-flex items-center px-2 py-0.5 rounded bg-surface-container-high text-[10px] font-bold text-on-surface-variant/50 uppercase tracking-tighter">Medium</span>
+</div>
+<div class="flex items-center gap-4 mt-1">
+<span class="text-xs text-on-surface-variant/60 flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">schedule</span> 20m
+                                    </span>
+</div>
+</div>
+<button class="opacity-0 group-hover:opacity-100 transition-opacity p-2 hover:bg-surface-container-low rounded-full">
+<span class="material-symbols-outlined text-on-surface-variant">more_horiz</span>
+</button>
+</div>
+<!-- Empty Placeholder / Ghost Task -->
+<button class="w-full flex items-center gap-6 p-5 rounded-2xl border-2 border-dashed border-surface-container-highest hover:border-primary/20 hover:bg-surface-container-low/30 transition-all group">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary transition-colors">add_circle</span>
+<span class="text-sm font-medium text-on-surface-variant group-hover:text-primary transition-colors">Add another task to your day...</span>
+</button>
+</div>
+</section>
+</div>
+</main>
+</div>
+<!-- Mobile Navigation (BottomNavBar) -->
+<nav class="md:hidden fixed bottom-0 left-0 right-0 bg-surface-container-lowest/80 backdrop-blur-xl border-t-0 shadow-[0px_-10px_30px_rgba(44,47,48,0.06)] h-16 flex items-center justify-around px-4 z-50">
+<a class="flex flex-col items-center gap-1 text-[#3D5AFE]" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">wb_sunny</span>
+<span class="text-[10px] font-bold uppercase tracking-widest">My Day</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-[#595c5d]" href="#">
+<span class="material-symbols-outlined">event</span>
+<span class="text-[10px] font-medium">Plan</span>
+</a>
+<div class="-mt-8">
+<button class="w-14 h-14 rounded-full bg-primary text-white shadow-xl flex items-center justify-center">
+<span class="material-symbols-outlined text-3xl">add</span>
+</button>
+</div>
+<a class="flex flex-col items-center gap-1 text-[#595c5d]" href="#">
+<span class="material-symbols-outlined">task_alt</span>
+<span class="text-[10px] font-medium">Logs</span>
+</a>
+<a class="flex flex-col items-center gap-1 text-[#595c5d]" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="text-[10px] font-medium">Profile</span>
+</a>
+</nav>
+</body></html>
